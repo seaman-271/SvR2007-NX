@@ -36,7 +36,7 @@ haven't seen.
 - Option to unlock everything without changing your save
 - Option to skip the intros
 
-Online play doesn't work.
+Online play doesn't work. Mod support might come in the forseeable future.
 
 If something breaks, open an issue and attach the files in `switch/svr2007-nx/logs/rex`.
 
