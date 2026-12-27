@@ -28,6 +28,7 @@ export async function choose(file) {
   update();
   try {
     const files = await listIsoFiles(file);
+    await state.loading; // a file can be chosen before kit.json is here
     const program = find(files, 'default.xex');
     const xex = program && (await program.read(0, program.size));
     if (!xex || (await hex(xex)) !== state.manifest.xex_sha256 || !find(files, 'pac/_startup.pac')) {
@@ -173,7 +174,8 @@ if (!globalThis.isSecureContext) stop('Open this page over https.');
 else if (!globalThis.DecompressionStream || !crypto.subtle) stop('This browser is too old. Use a current version of Chrome, Edge, Firefox or Safari.');
 else {
   try {
-    state.manifest = await loadManifest();
+    state.loading = loadManifest().then((manifest) => (state.manifest = manifest));
+    await state.loading;
     $('kitSize').textContent = `${Math.round(Object.values(state.manifest.files).reduce((sum, f) => sum + f.size, 0) / 1e6)} MB`;
     update();
   } catch (error) {
