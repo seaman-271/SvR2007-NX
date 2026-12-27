@@ -1,0 +1,1 @@
+["@/tools/lr_preserve.py", "--gen", "@/app/generated", "--out", "@/out/cpu_aggressive_proofs", "--assume-indirect", "--validate-indirect", "@/out/renut_image.bin", "--rewrite"]

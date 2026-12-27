@@ -1,0 +1,393 @@
+# From WWE-SVR2007-RECOMP's config/ by tools/svr/import_recomp_config.py. Do not edit by hand.
+[functions]
+"0x821B1330" = { share_registers = true }
+"0x821C5DA0" = { share_registers = true }
+"0x821C5FA8" = { share_registers = true }
+"0x821C78F0" = { share_registers = true }
+"0x821C9950" = { share_registers = true }
+"0x821CEB30" = { share_registers = true }
+"0x821CF048" = { share_registers = true }
+"0x821CF8B4" = { share_registers = true }
+"0x821CF8DC" = { share_registers = true }
+"0x821CF930" = { share_registers = true }
+"0x821CFB9C" = { share_registers = true }
+"0x821CFBC4" = { share_registers = true }
+"0x821CFC18" = { share_registers = true }
+"0x821D0298" = { share_registers = true }
+"0x821D0410" = { share_registers = true }
+"0x821D0434" = { share_registers = true }
+"0x821D0454" = { share_registers = true }
+"0x821D2E18" = { share_registers = true }
+"0x821D4AA8" = { share_registers = true }
+"0x821D4B78" = { share_registers = true }
+"0x821D4C40" = { share_registers = true }
+"0x821D4CF0" = { share_registers = true }
+"0x821D4E18" = {  }
+"0x821EEC08" = { share_registers = true }
+"0x821EEEF8" = { share_registers = true }
+"0x821F3938" = {  }
+"0x82201698" = { share_registers = true }
+"0x822016C8" = { share_registers = true }
+"0x822017B0" = { share_registers = true }
+"0x822018C0" = { share_registers = true }
+"0x82201C38" = { share_registers = true }
+"0x82202440" = { share_registers = true }
+"0x82210068" = {  }
+"0x82210150" = { share_registers = true }
+"0x8221015C" = { share_registers = true }
+"0x82210194" = { share_registers = true }
+"0x822101BC" = { share_registers = true }
+"0x822109C8" = { share_registers = true }
+"0x82211218" = { share_registers = true }
+"0x82211780" = { share_registers = true }
+"0x82211BA0" = { share_registers = true }
+"0x822127B0" = { share_registers = true }
+"0x82212878" = { share_registers = true }
+"0x82212C60" = { share_registers = true }
+"0x82213108" = { share_registers = true }
+"0x82213878" = { share_registers = true }
+"0x82213C98" = { share_registers = true }
+"0x82216A98" = { share_registers = true }
+"0x82216AF8" = { share_registers = true }
+"0x82216B80" = { share_registers = true }
+"0x8225FF70" = { share_registers = true }
+"0x8226000C" = { share_registers = true }
+"0x8226DAA8" = {  }
+"0x822EDBA0" = {  }
+"0x8230ACD0" = { share_registers = true }
+"0x82345060" = { share_registers = true }
+"0x8234B840" = { share_registers = true }
+"0x8234B948" = { share_registers = true }
+"0x8234BC18" = { share_registers = true }
+"0x823BB898" = { share_registers = true }
+"0x823E7BC8" = { share_registers = true }
+"0x823E8B18" = { share_registers = true }
+"0x823E9B18" = { share_registers = true }
+"0x823FAE50" = { share_registers = true }
+"0x823FBE48" = { share_registers = true }
+"0x823FC0B8" = { share_registers = true }
+"0x823FC3A0" = { share_registers = true }
+"0x823FC3F0" = { share_registers = true }
+"0x823FC568" = { share_registers = true }
+"0x823FC578" = { share_registers = true }
+"0x823FC5D0" = { share_registers = true }
+"0x823FC668" = { share_registers = true }
+"0x823FC870" = { share_registers = true }
+"0x823FC8B0" = { share_registers = true }
+"0x823FC8E0" = { share_registers = true }
+"0x823FC910" = { share_registers = true }
+"0x823FC958" = { share_registers = true }
+"0x823FC998" = { share_registers = true }
+"0x823FCA18" = { share_registers = true }
+"0x823FCA98" = { share_registers = true }
+"0x823FCB60" = { share_registers = true }
+"0x823FCE00" = { share_registers = true }
+"0x823FCE88" = { share_registers = true }
+"0x823FCF10" = { share_registers = true }
+"0x823FCFC0" = { share_registers = true }
+"0x823FD070" = { share_registers = true }
+"0x823FD118" = { share_registers = true }
+"0x823FD180" = { share_registers = true }
+"0x823FD1B0" = { share_registers = true }
+"0x82410064" = {  }
+"0x82417B08" = { share_registers = true }
+"0x82421A88" = { share_registers = true }
+"0x8242C948" = {  }
+"0x8242CB20" = {  }
+"0x8244EE78" = { share_registers = true }
+"0x82451C00" = { share_registers = true }
+"0x82451DD8" = { share_registers = true }
+"0x82453558" = { share_registers = true }
+"0x824558A0" = { share_registers = true }
+"0x824625F0" = {  }
+"0x82462A00" = {  }
+"0x82471250" = {  }
+"0x82475C30" = { share_registers = true }
+"0x82475CB0" = { share_registers = true }
+"0x82476970" = { share_registers = true }
+"0x8247D240" = { share_registers = true }
+"0x8247DAE0" = { share_registers = true }
+"0x8247DC00" = { share_registers = true }
+"0x8247E860" = { share_registers = true }
+"0x8247FA98" = { share_registers = true }
+"0x825475E0" = {  }
+"0x8255F430" = { share_registers = true }
+"0x8255F950" = { share_registers = true }
+"0x82560DD0" = { share_registers = true }
+"0x82560ED0" = { share_registers = true }
+"0x82560EF0" = { share_registers = true }
+"0x82561B90" = { share_registers = true }
+"0x825627D0" = { share_registers = true }
+"0x825629CC" = { share_registers = true }
+"0x82562C44" = { share_registers = true }
+"0x82563170" = { share_registers = true }
+"0x82563688" = { share_registers = true }
+"0x82563750" = { share_registers = true }
+"0x82563770" = { share_registers = true }
+"0x82567F28" = { share_registers = true }
+"0x825681F8" = { share_registers = true }
+"0x82568308" = { share_registers = true }
+"0x82568338" = { share_registers = true }
+"0x82568450" = { share_registers = true }
+"0x825684A8" = { share_registers = true }
+"0x82568780" = { share_registers = true }
+"0x82568828" = { share_registers = true }
+"0x82568980" = { share_registers = true }
+"0x82568A7C" = { share_registers = true }
+"0x82568AC8" = { share_registers = true }
+"0x82568AF4" = { share_registers = true }
+"0x8256A978" = { share_registers = true }
+"0x8256AC1C" = { share_registers = true }
+"0x8256AC3C" = { share_registers = true }
+"0x8256AD50" = { share_registers = true }
+"0x8256AE90" = { share_registers = true }
+"0x8256AEB0" = { share_registers = true }
+"0x8256B148" = { share_registers = true }
+"0x8256B284" = { share_registers = true }
+"0x8256B2A4" = { share_registers = true }
+"0x8256BA48" = { share_registers = true }
+"0x8256BB0C" = { share_registers = true }
+"0x8256BB2C" = { share_registers = true }
+"0x8256BB70" = { share_registers = true }
+"0x8256BCA0" = { share_registers = true }
+"0x8256BCC0" = { share_registers = true }
+"0x8256ED88" = { share_registers = true }
+"0x8256EE50" = { share_registers = true }
+"0x8256EEB8" = { share_registers = true }
+"0x8256F0D0" = { share_registers = true }
+"0x8256F0F4" = { share_registers = true }
+"0x8256F710" = { share_registers = true }
+"0x8256F84C" = { share_registers = true }
+"0x8256F86C" = { share_registers = true }
+"0x8256F990" = { share_registers = true }
+"0x8256FAB0" = { share_registers = true }
+"0x8256FAD0" = { share_registers = true }
+"0x82573558" = { share_registers = true }
+"0x825735D0" = { share_registers = true }
+"0x82573630" = { share_registers = true }
+"0x82573CD8" = { share_registers = true }
+"0x825744A8" = { share_registers = true }
+"0x82574B20" = { share_registers = true }
+"0x82574F50" = { share_registers = true }
+"0x82575980" = { share_registers = true }
+"0x82575A20" = { share_registers = true }
+"0x82575C98" = { share_registers = true }
+"0x825785F8" = { share_registers = true }
+"0x82579388" = { share_registers = true }
+"0x82589098" = { share_registers = true }
+"0x825890D0" = { share_registers = true }
+"0x825890E8" = { share_registers = true }
+"0x82589130" = { share_registers = true }
+"0x82589180" = { share_registers = true }
+"0x825891F8" = { share_registers = true }
+"0x82589270" = { share_registers = true }
+"0x825892B0" = { share_registers = true }
+"0x82589320" = { share_registers = true }
+"0x8258C3C8" = { share_registers = true }
+"0x8258C3F0" = { share_registers = true }
+"0x8258C518" = { share_registers = true }
+"0x8258C540" = { share_registers = true }
+"0x8258C568" = { share_registers = true }
+"0x8258C598" = { share_registers = true }
+"0x8258C600" = { share_registers = true }
+"0x8258C768" = { share_registers = true }
+"0x8258CA80" = { share_registers = true }
+"0x8258CAD0" = { share_registers = true }
+"0x8258CF58" = { share_registers = true }
+"0x8258D110" = { share_registers = true }
+"0x8258D1B8" = { share_registers = true }
+"0x8258D1E0" = { share_registers = true }
+"0x8258D200" = { share_registers = true }
+"0x8258D220" = { share_registers = true }
+"0x8258D260" = { share_registers = true }
+"0x8258D2A0" = { share_registers = true }
+"0x8258D3B0" = { share_registers = true }
+"0x8258D3C0" = { share_registers = true }
+"0x8258D3E0" = { share_registers = true }
+"0x8258D438" = { share_registers = true }
+"0x8258D618" = { share_registers = true }
+"0x8258D658" = { share_registers = true }
+"0x8258ED78" = { share_registers = true }
+"0x8258F278" = { share_registers = true }
+"0x8258F438" = { share_registers = true }
+"0x8258F458" = { share_registers = true }
+"0x82591558" = { share_registers = true }
+"0x825915F0" = { share_registers = true }
+"0x82591600" = { share_registers = true }
+"0x82594BE0" = { share_registers = true }
+"0x82594E50" = { share_registers = true }
+"0x825953B0" = { share_registers = true }
+"0x825953E8" = { share_registers = true }
+"0x825954A8" = { share_registers = true }
+"0x82595548" = { share_registers = true }
+"0x825957B0" = { share_registers = true }
+"0x82595AF8" = { share_registers = true }
+"0x82595D20" = { share_registers = true }
+"0x82595F38" = { share_registers = true }
+"0x82595FA8" = { share_registers = true }
+"0x825960A0" = { share_registers = true }
+"0x82596368" = { share_registers = true }
+"0x82596528" = { share_registers = true }
+"0x825965A8" = { share_registers = true }
+"0x82596748" = { share_registers = true }
+"0x825968B8" = { share_registers = true }
+"0x82596AF0" = { share_registers = true }
+"0x82596B60" = { share_registers = true }
+"0x825AAF98" = {  }
+"0x825AAFA8" = {  }
+"0x825C1380" = {  }
+"0x825C50A8" = {  }
+"0x825C54C0" = { share_registers = true }
+"0x825C59F8" = {  }
+"0x825C5A00" = {  }
+"0x825C5A10" = {  }
+"0x825C6898" = {  }
+"0x825C7AC8" = {  }
+"0x825C7AD0" = {  }
+"0x825C7AE0" = {  }
+"0x825C7AF8" = {  }
+"0x825C7B00" = {  }
+"0x825CA548" = { share_registers = true }
+"0x825D0840" = {  }
+"0x825E7B78" = {  }
+"0x825EE5A0" = {  }
+"0x825F0028" = {  }
+"0x825F5A28" = {  }
+"0x82604624" = { share_registers = true }
+"0x82604990" = { share_registers = true }
+"0x82604A28" = { share_registers = true }
+"0x82604C88" = { share_registers = true }
+"0x82604F30" = { share_registers = true }
+"0x826054B0" = { share_registers = true }
+"0x82605A34" = { share_registers = true }
+"0x82605B0C" = { share_registers = true }
+"0x82605BE8" = { share_registers = true }
+"0x82605EAC" = { share_registers = true }
+"0x8260620C" = { share_registers = true }
+"0x82606A68" = {  }
+"0x8260E8B0" = {  }
+"0x8260E8C8" = {  }
+"0x8260E8E8" = {  }
+"0x8260EA80" = {  }
+"0x8260EAA0" = {  }
+"0x8260EAC0" = {  }
+"0x8260EAE0" = {  }
+"0x8260EB00" = {  }
+"0x8260EB20" = {  }
+"0x8260EB40" = {  }
+"0x8260EB60" = {  }
+"0x8260EB80" = {  }
+"0x8260EBA0" = {  }
+"0x82610050" = {  }
+"0x826100E8" = {  }
+"0x82610418" = {  }
+"0x82615C58" = {  }
+"0x8261FC70" = { share_registers = true }
+"0x8261FF54" = { share_registers = true }
+"0x8261FF64" = { share_registers = true }
+"0x82620F5C" = { share_registers = true }
+"0x82636F08" = { share_registers = true }
+"0x8263D2E8" = { share_registers = true }
+"0x82643618" = { share_registers = true }
+"0x82645280" = { share_registers = true }
+"0x82645320" = { share_registers = true }
+"0x826453D0" = { share_registers = true }
+"0x82645D08" = { share_registers = true }
+"0x82652CD0" = { share_registers = true }
+"0x82654330" = { share_registers = true }
+"0x82654E60" = { share_registers = true }
+"0x82654F20" = { share_registers = true }
+"0x82654FF0" = { share_registers = true }
+"0x82655228" = { share_registers = true }
+"0x8267E0C0" = { share_registers = true }
+"0x8267E4A0" = { share_registers = true }
+"0x82687C60" = { share_registers = true }
+"0x82687EE8" = { share_registers = true }
+"0x826881B0" = { share_registers = true }
+"0x82688600" = { share_registers = true }
+"0x82688A28" = { share_registers = true }
+"0x82689EA0" = { share_registers = true }
+"0x826925B0" = { share_registers = true }
+"0x82692770" = { share_registers = true }
+"0x82694958" = { share_registers = true }
+"0x82695D08" = { share_registers = true }
+"0x82696528" = { share_registers = true }
+"0x8269B700" = { share_registers = true }
+"0x826B50A0" = { share_registers = true }
+"0x826BEA80" = { share_registers = true }
+"0x826D1B20" = { share_registers = true }
+"0x826F0B00" = { share_registers = true }
+"0x826F1138" = { share_registers = true }
+"0x826F7F28" = {  }
+"0x82709E90" = { share_registers = true }
+"0x82709F60" = { share_registers = true }
+"0x8270A1A8" = { share_registers = true }
+"0x8270A2CC" = { share_registers = true }
+"0x8270A2EC" = { share_registers = true }
+"0x8270A418" = { share_registers = true }
+"0x8270A4CC" = { share_registers = true }
+"0x8270A4EC" = { share_registers = true }
+"0x8270A738" = { share_registers = true }
+"0x8270A7FC" = { share_registers = true }
+"0x8270A81C" = { share_registers = true }
+"0x8270A918" = { share_registers = true }
+"0x8270ABD8" = { share_registers = true }
+"0x8270ABF8" = { share_registers = true }
+"0x8270AEA8" = { share_registers = true }
+"0x8270AFE4" = { share_registers = true }
+"0x8270B004" = { share_registers = true }
+"0x8270B600" = { share_registers = true }
+"0x8270B6C4" = { share_registers = true }
+"0x8270B700" = { share_registers = true }
+"0x8270B72C" = { share_registers = true }
+"0x8270BC78" = { share_registers = true }
+"0x8270BD80" = { share_registers = true }
+"0x8270BDA0" = { share_registers = true }
+"0x8270C018" = { share_registers = true }
+"0x8270C228" = { share_registers = true }
+"0x8271E9C8" = { share_registers = true }
+"0x82722610" = { share_registers = true }
+"0x82725198" = { share_registers = true }
+"0x82725828" = { share_registers = true }
+"0x827259C8" = { share_registers = true }
+"0x82727410" = { share_registers = true }
+"0x827277D0" = { share_registers = true }
+"0x82727FF0" = { share_registers = true }
+"0x8272ABF8" = { share_registers = true }
+"0x8272B088" = { share_registers = true }
+"0x8272B430" = { share_registers = true }
+"0x8272B6F0" = { share_registers = true }
+"0x8272B958" = { share_registers = true }
+"0x8272BAC0" = { share_registers = true }
+"0x8272DA30" = { share_registers = true }
+"0x8272DC68" = { share_registers = true }
+"0x8272DE60" = { share_registers = true }
+"0x8272E078" = { share_registers = true }
+"0x827306E0" = { share_registers = true }
+"0x82730880" = { share_registers = true }
+"0x82730B80" = { share_registers = true }
+"0x82730D20" = { share_registers = true }
+"0x82731028" = { share_registers = true }
+"0x827311E0" = { share_registers = true }
+"0x82731540" = { share_registers = true }
+"0x82731A38" = { share_registers = true }
+"0x82732200" = { share_registers = true }
+"0x827339B8" = { share_registers = true }
+"0x82733DF8" = { share_registers = true }
+"0x82734000" = { share_registers = true }
+"0x82734A88" = { share_registers = true }
+"0x82736900" = { share_registers = true }
+"0x827369C8" = { share_registers = true }
+"0x827387E0" = { share_registers = true }
+"0x82738C68" = { share_registers = true }
+"0x82739048" = { share_registers = true }
+"0x82739390" = { share_registers = true }
+"0x82739EC0" = { share_registers = true }
+"0x8273ADC8" = { share_registers = true }
+"0x8273B200" = { share_registers = true }
+"0x8273C000" = { share_registers = true }
+# svr2007-nx: callbacks the game builds by lis/addi that the recomp's config misses (tools/built_ptr_scan.py).
+"0x8226DAB8" = {  }
+"0x8226DAC8" = {  }
+"0x8226DAD8" = {  }
+"0x8258C340" = {  }

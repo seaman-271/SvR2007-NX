@@ -1,0 +1,501 @@
+B 82000000 9a0000 821d1098 8208f200 21e88 0 8270d284 8270e0b4
+S 82000600 8eb64 0 .rdata
+S 8208f200 21e88 0 .pdata
+S 820b1200 4908 0 BINKBSS
+S 820c0000 64e0b4 1 .text
+S 8270e200 fe1c 1 BINK
+S 8271e200 99ac 1 .embsec_
+S 82727c00 a4b8 1 .embsec_
+S 82732200 1d0c 1 .embsec_
+S 82734000 5c80 1 .embsec_
+S 82739e00 1350 1 .embsec_
+S 8273b200 cc8 1 .embsec_
+S 8273c000 21b8 1 .embsec_
+S 82740000 2319b8 0 .data
+S 82971a00 3d0c 0 BINKDATA
+S 82980000 42a 0 .idata
+S 82990000 e0 0 .XBLD
+I 8270d9f4 xam@1
+I 8270da14 xam@2
+I 8270da24 xam@3
+I 8270da34 xam@4
+I 8270da44 xam@5
+I 8270da54 xam@6
+I 8270da64 xam@7
+I 8270da74 xam@11
+I 8270da84 xam@12
+I 8270da94 xam@13
+I 8270daa4 xam@14
+I 8270dab4 xam@15
+I 8270dac4 xam@18
+I 8270dad4 xam@20
+I 8270dae4 xam@22
+I 8270daf4 xam@24
+I 8270db04 xam@26
+I 8270db14 xam@27
+I 8270ddd4 xam@51
+I 8270dde4 xam@52
+I 8270ddf4 xam@53
+I 8270de04 xam@54
+I 8270de14 xam@55
+I 8270de24 xam@56
+I 8270de34 xam@57
+I 8270de44 xam@59
+I 8270de54 xam@60
+I 8270de64 xam@62
+I 8270de74 xam@63
+I 8270de84 xam@65
+I 8270de94 xam@66
+I 8270dea4 xam@67
+I 8270deb4 xam@68
+I 8270dec4 xam@69
+I 8270ded4 xam@70
+I 8270dee4 xam@72
+I 8270def4 xam@73
+I 8270df04 xam@75
+I 8270df14 xam@310
+I 8270dbd4 xam@400
+I 8270dbe4 xam@401
+I 8270dbf4 xam@402
+I 8270dc04 xam@408
+I 8270d3b4 xam@420
+I 8270d3f4 xam@425
+I 8270dbb4 xam@431
+I 8270dba4 xam@433
+I 8270db94 xam@435
+I 8270d9b4 xam@490
+I 8270d9a4 xam@492
+I 8270d994 xam@500
+I 8270d394 xam@503
+I 8270dbc4 xam@504
+I 8270d9e4 xam@522
+I 8270db34 xam@526
+I 8270db44 xam@528
+I 8270db64 xam@530
+I 8270db54 xam@531
+I 8270d9c4 xam@537
+I 8270d9d4 xam@538
+I 8270d3a4 xam@592
+I 8270d334 xam@600
+I 8270d354 xam@602
+I 8270d344 xam@603
+I 8270d374 xam@604
+I 8270d384 xam@606
+I 8270d364 xam@610
+I 8270db24 xam@640
+I 8270da04 xam@642
+I 8270d324 xam@650
+I 8270d294 xam@651
+I 8270d2b4 xam@700
+I 8270d2c4 xam@705
+I 8270d2e4 xam@710
+I 8270d304 xam@714
+I 8270d2f4 xam@715
+I 8270d2d4 xam@725
+I 8270d314 xam@729
+I 8270d3c4 xam@732
+I 8270db84 xam@750
+I 8270db74 xam@759
+I 8270df74 xam@780
+I 8270df44 xam@781
+I 8270df64 xam@782
+I 8270df54 xam@783
+I 8270df34 xam@790
+I 8270df24 xam@791
+I 8270d3e4 xam@971
+I 8270d284 xam@972
+I 8270d3d4 xam@973
+I 8270d2a4 xam@977
+I 8270dce4 xboxkrnl@1
+I 8270d6a4 xboxkrnl@3
+I 8270dd74 xboxkrnl@9
+I 8270d6e4 xboxkrnl@13
+I 8270dd64 xboxkrnl@15
+I 8270d4a4 xboxkrnl@16
+I 8270d814 xboxkrnl@21
+I 8270d674 xboxkrnl@25
+I 0 xboxkrnl@27
+I 8270dd54 xboxkrnl@33
+I 8270d714 xboxkrnl@40
+I 8270ddc4 xboxkrnl@60
+I 8270d744 xboxkrnl@77
+I 8270dc44 xboxkrnl@82
+I 8270d544 xboxkrnl@83
+I 0 xboxkrnl@89
+I 8270d6d4 xboxkrnl@90
+I 8270d904 xboxkrnl@95
+I 8270d554 xboxkrnl@102
+I 8270d914 xboxkrnl@107
+I 8270d924 xboxkrnl@108
+I 8270e034 xboxkrnl@116
+I 8270d8d4 xboxkrnl@125
+I 8270d5f4 xboxkrnl@131
+I 8270d504 xboxkrnl@132
+I 8270dfb4 xboxkrnl@133
+I 8270dff4 xboxkrnl@136
+I 8270d734 xboxkrnl@137
+I 8270d944 xboxkrnl@143
+I 8270e024 xboxkrnl@146
+I 8270d664 xboxkrnl@151
+I 8270d634 xboxkrnl@153
+I 8270d954 xboxkrnl@157
+I 0 xboxkrnl@173
+I 8270dfe4 xboxkrnl@174
+I 8270dfd4 xboxkrnl@175
+I 8270d934 xboxkrnl@176
+I 8270d764 xboxkrnl@177
+I 8270dfc4 xboxkrnl@179
+I 8270d754 xboxkrnl@180
+I 8270d5b4 xboxkrnl@186
+I 8270d5d4 xboxkrnl@189
+I 8270d7a4 xboxkrnl@190
+I 8270d5e4 xboxkrnl@196
+I 8270d5c4 xboxkrnl@197
+I 8270d524 xboxkrnl@204
+I 8270e074 xboxkrnl@205
+I 8270dca4 xboxkrnl@206
+I 8270d494 xboxkrnl@207
+I 8270d604 xboxkrnl@209
+I 8270d484 xboxkrnl@210
+I 8270dcd4 xboxkrnl@212
+I 8270e094 xboxkrnl@215
+I 8270dd84 xboxkrnl@217
+I 8270e0a4 xboxkrnl@218
+I 8270dd24 xboxkrnl@219
+I 8270d574 xboxkrnl@220
+I 8270d464 xboxkrnl@223
+I 8270d6b4 xboxkrnl@228
+I 8270d514 xboxkrnl@231
+I 8270dc94 xboxkrnl@232
+I 8270d594 xboxkrnl@238
+I 8270d6f4 xboxkrnl@239
+I 8270d4e4 xboxkrnl@240
+I 8270dcc4 xboxkrnl@242
+I 8270d614 xboxkrnl@245
+I 8270d684 xboxkrnl@246
+I 8270d4d4 xboxkrnl@247
+I 8270e084 xboxkrnl@250
+I 8270d654 xboxkrnl@252
+I 8270d4b4 xboxkrnl@253
+I 8270dcb4 xboxkrnl@254
+I 8270d4c4 xboxkrnl@255
+I 8270d894 xboxkrnl@259
+I 8270d884 xboxkrnl@260
+I 8270d624 xboxkrnl@261
+I 8270d644 xboxkrnl@272
+I 8270d584 xboxkrnl@283
+I 8270d404 xboxkrnl@293
+I 8270d534 xboxkrnl@294
+I 8270dd94 xboxkrnl@295
+I 8270d704 xboxkrnl@299
+I 8270d474 xboxkrnl@300
+I 8270ddb4 xboxkrnl@301
+I 8270d434 xboxkrnl@302
+I 8270d424 xboxkrnl@303
+I 8270d414 xboxkrnl@304
+I 8270d454 xboxkrnl@307
+I 8270d444 xboxkrnl@309
+I 8270d5a4 xboxkrnl@310
+I 8270d7c4 xboxkrnl@315
+I 8270d724 xboxkrnl@319
+I 8270d4f4 xboxkrnl@320
+I 8270dc34 xboxkrnl@321
+I 8270dda4 xboxkrnl@322
+I 8270d6c4 xboxkrnl@323
+I 8270e064 xboxkrnl@327
+I 8270d7f4 xboxkrnl@333
+I 8270dc54 xboxkrnl@338
+I 8270dc84 xboxkrnl@339
+I 8270dc64 xboxkrnl@340
+I 8270dc74 xboxkrnl@341
+I 0 xboxkrnl@344
+I 8270dd04 xboxkrnl@402
+I 0 xboxkrnl@403
+I 8270d694 xboxkrnl@404
+I 8270dc24 xboxkrnl@405
+I 8270dc14 xboxkrnl@407
+I 8270d564 xboxkrnl@421
+I 0 xboxkrnl@430
+I 8270d8b4 xboxkrnl@433
+I 8270d7e4 xboxkrnl@436
+I 8270d784 xboxkrnl@438
+I 8270d7d4 xboxkrnl@441
+I 8270d834 xboxkrnl@442
+I 8270d984 xboxkrnl@445
+I 0 xboxkrnl@446
+I 0 xboxkrnl@448
+I 0 xboxkrnl@449
+I 8270d864 xboxkrnl@450
+I 8270d794 xboxkrnl@451
+I 8270d8c4 xboxkrnl@453
+I 8270d874 xboxkrnl@454
+I 8270d964 xboxkrnl@455
+I 8270d8a4 xboxkrnl@457
+I 8270d824 xboxkrnl@458
+I 8270d844 xboxkrnl@467
+I 8270d854 xboxkrnl@469
+I 8270d7b4 xboxkrnl@473
+I 8270d804 xboxkrnl@476
+I 8270d774 xboxkrnl@479
+I 8270df84 xboxkrnl@499
+I 8270df94 xboxkrnl@500
+I 8270dfa4 xboxkrnl@501
+I 8270e014 xboxkrnl@503
+I 8270e004 xboxkrnl@504
+I 8270e054 xboxkrnl@548
+I 8270e044 xboxkrnl@550
+I 8270dd14 xboxkrnl@598
+I 8270dcf4 xboxkrnl@599
+I 8270dd44 xboxkrnl@601
+I 8270dd34 xboxkrnl@602
+I 8270d974 xboxkrnl@603
+I 0 xboxkrnl@614
+I 8270d8e4 xboxkrnl@617
+I 8270d8f4 xboxkrnl@618
+E xam@1 1 NetDll_WSAStartup
+E xam@2 1 NetDll_WSACleanup
+E xam@3 1 NetDll_socket
+E xam@4 1 NetDll_closesocket
+E xam@5 1 NetDll_shutdown
+E xam@6 1 NetDll_ioctlsocket
+E xam@7 1 NetDll_setsockopt
+E xam@11 1 NetDll_bind
+E xam@12 1 NetDll_connect
+E xam@13 1 NetDll_listen
+E xam@14 1 NetDll_accept
+E xam@15 1 NetDll_select
+E xam@18 1 NetDll_recv
+E xam@20 1 NetDll_recvfrom
+E xam@22 1 NetDll_send
+E xam@24 1 NetDll_sendto
+E xam@26 1 NetDll_inet_addr
+E xam@27 1 NetDll_WSAGetLastError
+E xam@51 1 NetDll_XNetStartup
+E xam@52 1 NetDll_XNetCleanup
+E xam@53 1 NetDll_XNetRandom
+E xam@54 1 NetDll_XNetCreateKey
+E xam@55 1 NetDll_XNetRegisterKey
+E xam@56 1 NetDll_XNetUnregisterKey
+E xam@57 1 NetDll_XNetXnAddrToInAddr
+E xam@59 1 NetDll_XNetTsAddrToInAddr
+E xam@60 1 NetDll_XNetInAddrToXnAddr
+E xam@62 1 NetDll_XNetInAddrToString
+E xam@63 1 NetDll_XNetUnregisterInAddr
+E xam@65 1 NetDll_XNetConnect
+E xam@66 1 NetDll_XNetGetConnectStatus
+E xam@67 1 NetDll_XNetDnsLookup
+E xam@68 1 NetDll_XNetDnsRelease
+E xam@69 1 NetDll_XNetQosListen
+E xam@70 1 NetDll_XNetQosLookup
+E xam@72 1 NetDll_XNetQosRelease
+E xam@73 1 NetDll_XNetGetTitleXnAddr
+E xam@75 1 NetDll_XNetGetEthernetLinkStatus
+E xam@310 1 XNetLogonGetTitleID
+E xam@400 1 XamInputGetCapabilities
+E xam@401 1 XamInputGetState
+E xam@402 1 XamInputSetState
+E xam@408 1 XamInputGetKeystrokeEx
+E xam@420 1 XamLoaderLaunchTitle
+E xam@425 1 XamLoaderTerminateTitle
+E xam@431 1 XamTaskSchedule
+E xam@433 1 XamTaskCloseHandle
+E xam@435 1 XamTaskShouldExit
+E xam@490 1 XamAlloc
+E xam@492 1 XamFree
+E xam@500 1 XMsgInProcessCall
+E xam@503 1 XMsgStartIORequest
+E xam@504 1 XMsgCancelIORequest
+E xam@522 1 XamUserGetXUID
+E xam@526 1 XamUserGetName
+E xam@528 1 XamUserGetSigninState
+E xam@530 1 XamUserCheckPrivilege
+E xam@531 1 XamUserAreUsersFriends
+E xam@537 1 XamUserReadProfileSettings
+E xam@538 1 XamUserWriteProfileSettings
+E xam@592 1 XamEnumerate
+E xam@600 1 XamContentCreate
+E xam@602 1 XamContentClose
+E xam@603 1 XamContentDelete
+E xam@604 1 XamContentCreateEnumerator
+E xam@606 1 XamContentGetDeviceData
+E xam@610 1 XamContentGetCreator
+E xam@640 1 XamGetExecutionId
+E xam@642 1 XamGetSystemVersion
+E xam@650 1 XamNotifyCreateListener
+E xam@651 1 XNotifyGetNext
+E xam@700 1 XamShowSigninUI
+E xam@705 1 XamShowKeyboardUI
+E xam@710 1 XamShowPlayerReviewUI
+E xam@714 1 XamShowMessageBoxUI
+E xam@715 1 XamShowDeviceSelectorUI
+E xam@725 1 XamShowGamerCardUIForXUID
+E xam@729 1 XamShowDirtyDiscErrorUI
+E xam@732 1 XamShowMessageBoxUIEx
+E xam@750 1 XamUserCreateAchievementEnumerator
+E xam@759 1 XamUserCreateStatsEnumerator
+E xam@780 1 XamVoiceCreate
+E xam@781 1 XamVoiceHeadsetPresent
+E xam@782 1 XamVoiceSubmitPacket
+E xam@783 1 XamVoiceClose
+E xam@790 1 XamSessionCreateHandle
+E xam@791 1 XamSessionRefObjByHandle
+E xam@971 1 XGetAVPack
+E xam@972 1 XGetGameRegion
+E xam@973 1 XGetLanguage
+E xam@977 1 XGetVideoMode
+E xboxkrnl@1 1 DbgBreakPoint
+E xboxkrnl@3 1 DbgPrint
+E xboxkrnl@9 1 ExAllocatePool
+E xboxkrnl@13 1 ExCreateThread
+E xboxkrnl@15 1 ExFreePool
+E xboxkrnl@16 1 ExGetXConfigSetting
+E xboxkrnl@21 1 ExRegisterTitleTerminateNotification
+E xboxkrnl@25 1 ExTerminateThread
+E xboxkrnl@27 0 ExThreadObjectType
+E xboxkrnl@33 1 FscSetCacheElementCount
+E xboxkrnl@40 1 HalReturnToFirmware
+E xboxkrnl@60 1 IoDismountVolumeByFileHandle
+E xboxkrnl@77 1 KeAcquireSpinLockAtRaisedIrql
+E xboxkrnl@82 1 KeBugCheck
+E xboxkrnl@83 1 KeBugCheckEx
+E xboxkrnl@89 0 KeDebugMonitorData
+E xboxkrnl@90 1 KeDelayExecutionThread
+E xboxkrnl@95 1 KeEnterCriticalRegion
+E xboxkrnl@102 1 KeGetCurrentProcessType
+E xboxkrnl@107 1 KeLockL2
+E xboxkrnl@108 1 KeUnlockL2
+E xboxkrnl@116 1 KeInitializeSemaphore
+E xboxkrnl@125 1 KeLeaveCriticalRegion
+E xboxkrnl@131 1 KeQueryPerformanceFrequency
+E xboxkrnl@132 1 KeQuerySystemTime
+E xboxkrnl@133 1 KeRaiseIrqlToDpcLevel
+E xboxkrnl@136 1 KeReleaseSemaphore
+E xboxkrnl@137 1 KeReleaseSpinLockFromRaisedIrql
+E xboxkrnl@143 1 KeResetEvent
+E xboxkrnl@146 1 KeResumeThread
+E xboxkrnl@151 1 KeSetAffinityThread
+E xboxkrnl@153 1 KeSetBasePriorityThread
+E xboxkrnl@157 1 KeSetEvent
+E xboxkrnl@173 0 KeTimeStampBundle
+E xboxkrnl@174 1 KeTryToAcquireSpinLockAtRaisedIrql
+E xboxkrnl@175 1 KeWaitForMultipleObjects
+E xboxkrnl@176 1 KeWaitForSingleObject
+E xboxkrnl@177 1 KfAcquireSpinLock
+E xboxkrnl@179 1 KfLowerIrql
+E xboxkrnl@180 1 KfReleaseSpinLock
+E xboxkrnl@186 1 MmAllocatePhysicalMemoryEx
+E xboxkrnl@189 1 MmFreePhysicalMemory
+E xboxkrnl@190 1 MmGetPhysicalAddress
+E xboxkrnl@196 1 MmQueryAddressProtect
+E xboxkrnl@197 1 MmQueryAllocationSize
+E xboxkrnl@204 1 NtAllocateVirtualMemory
+E xboxkrnl@205 1 NtCancelTimer
+E xboxkrnl@206 1 NtClearEvent
+E xboxkrnl@207 1 NtClose
+E xboxkrnl@209 1 NtCreateEvent
+E xboxkrnl@210 1 NtCreateFile
+E xboxkrnl@212 1 NtCreateMutant
+E xboxkrnl@215 1 NtCreateTimer
+E xboxkrnl@217 1 NtDeviceIoControlFile
+E xboxkrnl@218 1 NtDuplicateObject
+E xboxkrnl@219 1 NtFlushBuffersFile
+E xboxkrnl@220 1 NtFreeVirtualMemory
+E xboxkrnl@223 1 NtOpenFile
+E xboxkrnl@228 1 NtQueryDirectoryFile
+E xboxkrnl@231 1 NtQueryFullAttributesFile
+E xboxkrnl@232 1 NtQueryInformationFile
+E xboxkrnl@238 1 NtQueryVirtualMemory
+E xboxkrnl@239 1 NtQueryVolumeInformationFile
+E xboxkrnl@240 1 NtReadFile
+E xboxkrnl@242 1 NtReleaseMutant
+E xboxkrnl@245 1 NtResumeThread
+E xboxkrnl@246 1 NtSetEvent
+E xboxkrnl@247 1 NtSetInformationFile
+E xboxkrnl@250 1 NtSetTimerEx
+E xboxkrnl@252 1 NtSuspendThread
+E xboxkrnl@253 1 NtWaitForSingleObjectEx
+E xboxkrnl@254 1 NtWaitForMultipleObjectsEx
+E xboxkrnl@255 1 NtWriteFile
+E xboxkrnl@259 1 ObCreateSymbolicLink
+E xboxkrnl@260 1 ObDeleteSymbolicLink
+E xboxkrnl@261 1 ObDereferenceObject
+E xboxkrnl@272 1 ObReferenceObjectByHandle
+E xboxkrnl@283 1 RtlCompareMemoryUlong
+E xboxkrnl@293 1 RtlEnterCriticalSection
+E xboxkrnl@294 1 RtlFillMemoryUlong
+E xboxkrnl@295 1 RtlFreeAnsiString
+E xboxkrnl@299 1 RtlImageXexHeaderField
+E xboxkrnl@300 1 RtlInitAnsiString
+E xboxkrnl@301 1 RtlInitUnicodeString
+E xboxkrnl@302 1 RtlInitializeCriticalSection
+E xboxkrnl@303 1 RtlInitializeCriticalSectionAndSpinCount
+E xboxkrnl@304 1 RtlLeaveCriticalSection
+E xboxkrnl@307 1 RtlMultiByteToUnicodeN
+E xboxkrnl@309 1 RtlNtStatusToDosError
+E xboxkrnl@310 1 RtlRaiseException
+E xboxkrnl@315 1 sprintf
+E xboxkrnl@319 1 RtlTimeFieldsToTime
+E xboxkrnl@320 1 RtlTimeToTimeFields
+E xboxkrnl@321 1 RtlTryEnterCriticalSection
+E xboxkrnl@322 1 RtlUnicodeStringToAnsiString
+E xboxkrnl@323 1 RtlUnicodeToMultiByteN
+E xboxkrnl@327 1 RtlUnwind
+E xboxkrnl@333 1 _vsnprintf
+E xboxkrnl@338 1 KeTlsAlloc
+E xboxkrnl@339 1 KeTlsFree
+E xboxkrnl@340 1 KeTlsGetValue
+E xboxkrnl@341 1 KeTlsSetValue
+E xboxkrnl@344 0 XboxKrnlVersion
+E xboxkrnl@402 1 XeCryptSha
+E xboxkrnl@403 0 XexExecutableModuleHandle
+E xboxkrnl@404 1 XexCheckExecutablePrivilege
+E xboxkrnl@405 1 XexGetModuleHandle
+E xboxkrnl@407 1 XexGetProcedureAddress
+E xboxkrnl@421 1 __C_specific_handler
+E xboxkrnl@430 0 ExLoadedCommandLine
+E xboxkrnl@433 1 VdCallGraphicsNotificationRoutines
+E xboxkrnl@436 1 VdEnableDisableClockGating
+E xboxkrnl@438 1 VdEnableRingBufferRPtrWriteBack
+E xboxkrnl@441 1 VdGetCurrentDisplayGamma
+E xboxkrnl@442 1 VdGetCurrentDisplayInformation
+E xboxkrnl@445 1 VdGetSystemCommandBuffer
+E xboxkrnl@446 0 VdGlobalDevice
+E xboxkrnl@448 0 VdGpuClockInMHz
+E xboxkrnl@449 0 VdHSIOCalibrationLock
+E xboxkrnl@450 1 VdInitializeEngines
+E xboxkrnl@451 1 VdInitializeRingBuffer
+E xboxkrnl@453 1 VdInitializeScalerCommandBuffer
+E xboxkrnl@454 1 VdIsHSIOTrainingSucceeded
+E xboxkrnl@455 1 VdPersistDisplay
+E xboxkrnl@457 1 VdQueryVideoFlags
+E xboxkrnl@458 1 VdQueryVideoMode
+E xboxkrnl@467 1 VdSetDisplayMode
+E xboxkrnl@469 1 VdSetGraphicsInterruptCallback
+E xboxkrnl@473 1 VdSetSystemCommandBufferGpuIdentifierAddress
+E xboxkrnl@476 1 VdShutdownEngines
+E xboxkrnl@479 1 KiApcNormalRoutineNop
+E xboxkrnl@499 1 XAudioRegisterRenderDriverClient
+E xboxkrnl@500 1 XAudioUnregisterRenderDriverClient
+E xboxkrnl@501 1 XAudioSubmitRenderDriverFrame
+E xboxkrnl@503 1 XAudioGetVoiceCategoryVolumeChangeMask
+E xboxkrnl@504 1 XAudioGetVoiceCategoryVolume
+E xboxkrnl@548 1 XMACreateContext
+E xboxkrnl@550 1 XMAReleaseContext
+E xboxkrnl@598 1 XeKeysConsolePrivateKeySign
+E xboxkrnl@599 1 XeKeysConsoleSignatureVerification
+E xboxkrnl@601 1 StfsCreateDevice
+E xboxkrnl@602 1 StfsControlDevice
+E xboxkrnl@603 1 VdSwap
+E xboxkrnl@614 0 KeCertMonitorData
+E xboxkrnl@617 1 VdRetrainEDRAM
+E xboxkrnl@618 1 VdRetrainEDRAMWorker
+W 82000794 ffcab000
+W 820007a8 ffcac000
+W 820007dc 30009000
+W 820007ec 30003000
+W 82000818 ffcae000
+W 82000824 30006000
+W 82000830 30008000
+W 82000854 3000a000
+W 82000858 30002000
+W 82000864 30000000

@@ -1,0 +1,35 @@
+# svr2007-nx (WWE SmackDown vs. Raw 2007, title 545107E0, XDK 2.0.3215) - ReXGlue codegen configuration.
+# The internal project name stays "renut": the base's CMake, post-codegen passes and renderer glue use it.
+includes = [
+"config/renut_funcs.toml",
+"config/renut_hooks.toml",
+"overrides.toml",
+]
+
+# Registers as locals, as in the PC recomp (config/share_registers.toml lists the functions that share them).
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_lr = true
+non_argument_as_local = true
+non_volatile_as_local = true
+
+# The base's keys that change how the C++ is written, not what the guest sees.
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+
+project_name = "renut"
+file_path = "assets/default.xex"
+out_directory_path = "generated"

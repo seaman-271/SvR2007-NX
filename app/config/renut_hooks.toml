@@ -1,0 +1,80 @@
+# From WWE-SVR2007-RECOMP's config/default.toml by tools/svr/import_recomp_config.py.
+
+[[midasm_hook]]
+name = "SvrSetFrameRateHook"
+address = 0x824297D8
+registers = ["r3"]
+
+[[midasm_hook]]
+name = "SvrSkip30ModeHook"
+address = 0x82429A30
+registers = []
+return_on_true = true
+
+[[midasm_hook]]
+name = "SvrBack60ModeHook"
+address = 0x82429AA8
+registers = []
+
+[[midasm_hook]]
+name = "SvrFrameSwapHook"
+address = 0x821EACDC
+registers = []
+
+[[midasm_hook]]
+name = "SvrLoaderBudgetHook"
+address = 0x8242A0D0
+registers = ["f13"]
+
+[[midasm_hook]]
+name = "SvrCaptionFpsHideHook"
+address = 0x82227254
+registers = ["r31"]
+after_instruction = true
+
+[[midasm_hook]]
+name = "SvrCaptionFpsShowHook"
+address = 0x822272A0
+registers = ["r30"]
+after_instruction = true
+
+[[midasm_hook]]
+name = "SvrRenderLockReleasedHook"
+address = 0x82445450
+registers = []
+
+[[midasm_hook]]
+name = "SvrLoaderSleepHook"
+address = 0x821CBE90
+registers = ["r3"]
+
+[[midasm_hook]]
+name = "SvrLoaderWorkHook"
+address = 0x821CBEA0
+registers = []
+
+[[midasm_hook]]
+name = "SvrUnlockAllHook"
+address = 0x8253BEE4
+registers = ["r3", "r31"]
+after_instruction = true
+
+[[midasm_hook]]
+name = "SvrCameraAspectHook"
+address = 0x82441AB0
+registers = ["f1", "f2"]
+
+[[midasm_hook]]
+name = "SvrSkipIntrosLegalHook"
+address = 0x821AE748
+registers = ["r11"]
+
+[[midasm_hook]]
+name = "SvrSkipIntrosMoviesHook"
+address = 0x821AF6BC
+registers = ["r11"]
+
+[[midasm_hook]]
+name = "SvrMovieLoaderTurnHook"
+address = 0x82710C74
+registers = []

@@ -1,0 +1,1 @@
+["@/tools/r1_preserve.py", "--gen", "@/app/generated", "--out", "@/out/cpu_aggressive_proofs/strict"]

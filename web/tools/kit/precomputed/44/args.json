@@ -1,0 +1,1 @@
+["@/tools/reg_liveness.py", "--gen", "@/app/generated", "--image", "@/out/renut_image.bin"]

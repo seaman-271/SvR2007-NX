@@ -1,0 +1,3 @@
+# SvR 2007: function boundaries this port adds to the recomp's own list (config/renut_funcs.toml),
+# each with its evidence.
+[functions]

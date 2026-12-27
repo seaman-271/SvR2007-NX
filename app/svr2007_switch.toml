@@ -1,0 +1,79 @@
+# WWE SmackDown vs. Raw 2007 for the Switch: your options. Every other setting is built into the NRO. Delete this file and
+# the game writes it again at the next start.
+
+# Samples per pixel of the edge smoothing (MSAA): 1 (off), 2 or 4. Fewer gives rougher edges and less GPU work.
+msaa_level = 1
+
+# Frame rate cap: "Game" (the game's own: 30 in entrances, 60 in menus and matches), "Off" or a number. The game's speed
+# follows its frames: a cap below the game's own rate plays in slow motion.
+frame_cap = "Game"
+
+# true: 60 fps in entrances too. Pyro then drops the frame rate at stock clocks: set it back to false (30 fps) or overclock.
+svr_60fps = false
+
+# true: go straight to the title screen.
+svr_skip_intros = false
+
+# true: everything is unlocked. The save is not changed; rewards earned meanwhile are not recorded.
+svr_unlock_all = false
+
+# Language: 1 = English, 6 = Italian.
+user_language = 1
+
+# Matches: face buttons by position, as on an Xbox pad (the bottom one, B, is the Xbox's A). false = by letter.
+input_xbox_layout = true
+# Menus and the pause menu: A confirms and B cancels, whatever the line above says.
+svr_menu_letters = true
+# Switch buttons in the game's prompts, menus and tips. false = the Xbox 360's.
+svr_switch_prompts = true
+
+# Background blur: true blurs the crowd and the arena behind the wrestlers, as on the Xbox 360. false = sharp.
+svr_depth_of_field = false
+
+# true = dynamic resolution: the 3D drops below full resolution (docked 1080 to 720 lines, handheld 720 to 540) only while the
+# GPU cannot keep the game's rate, as in entrances with a lot of pyro. false = always full resolution.
+banjo_renut_dynamic_resolution = false
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = true
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = true
+
+# Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+[input_p2]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""

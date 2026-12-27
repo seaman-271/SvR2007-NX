@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+import os, sys
+if os.path.exists('/opt/dxc/bin/dxc'):  # build.sh's container: Microsoft's own Linux build
+    os.environ['LD_LIBRARY_PATH'] = '/opt/dxc/lib'
+    os.execv('/opt/dxc/bin/dxc', ['dxc'] + sys.argv[1:])
+"""svr2007-nx: dxc's command line over tools/svr/dxc_wine's helper (this machine has no Linux DXC): -Fh/-Vn, -Fo, -I, -D and
+one source file; the source's #include "..." lines are put in place here (the helper has no include handler)."""
+import os, re, subprocess, sys, tempfile
+root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 7))
+a, src, fh, fo, vn, incs, args = sys.argv[1:], None, None, None, None, [], []
+takes = {'-T', '-E', '-HV', '-D', '-fspv-target-env', '-fvk-stage-io-order'}
+i = 0
+while i < len(a):
+    x = a[i]
+    if x in ('-Fh', '-Fo', '-Vn', '-I'):
+        v = a[i + 1]; i += 2
+        if x == '-Fh': fh = v
+        elif x == '-Fo': fo = v
+        elif x == '-Vn': vn = v
+        else: incs.append(v)
+        continue
+    if x in takes: args += [x, a[i + 1]]; i += 2; continue
+    if x[0] != '-' and src is None: src = x
+    elif x.startswith('/') and os.path.isfile(x): sys.exit('dxc-linux: two sources')
+    else: args.append(x)
+    i += 1
+def put(path, depth=0):
+    if depth > 16: sys.exit('dxc-linux: includes too deep: ' + path)
+    out = []
+    for l in open(path, encoding='utf-8', errors='replace', newline=None):
+        m = re.match(r'\s*#\s*include\s*[<"]([^">]+)[">]', l)
+        if not m: out.append(l); continue
+        for d in [os.path.dirname(path)] + incs:
+            if os.path.isfile(os.path.join(d, m[1])): out += put(os.path.join(d, m[1]), depth + 1) + ['\n']; break
+        else: sys.exit(f'dxc-linux: no {m[1]} (from {path})')
+    return out
+env = dict(os.environ, WINEPREFIX=root + '/out/dxc/prefix', WINEDEBUG='-all', WINEDLLOVERRIDES='mscoree,mshtml=')
+for k in ('DISPLAY', 'WAYLAND_DISPLAY', 'LD_LIBRARY_PATH'): env.pop(k, None)
+with tempfile.TemporaryDirectory(prefix='dxcl') as t:
+    open(t + '/in.hlsl', 'w', encoding='utf-8').write(''.join(put(src)))
+    r = subprocess.run(['wine', root + '/out/dxc/dxch.exe', 'Z:' + t + '/in.hlsl', 'Z:' + t + '/out.bin'] + args, env=env, capture_output=True)
+    if r.returncode or not os.path.isfile(t + '/out.bin'):
+        sys.stderr.write((r.stdout + r.stderr).decode(errors='replace')); sys.exit(r.returncode or 1)
+    b = open(t + '/out.bin', 'rb').read()
+if fo: open(fo, 'wb').write(b)
+if fh:
+    rows = [', '.join('0x%02x' % c for c in b[k:k + 20]) for k in range(0, len(b), 20)]
+    open(fh, 'w').write(f'const unsigned char {vn or "g_main"}[] = {{\n  ' + ',\n  '.join(rows) + '\n};\n')
