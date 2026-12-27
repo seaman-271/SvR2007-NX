@@ -232,7 +232,7 @@ std::filesystem::path HostPathDevice::PathIndex() const {
 }
 
 bool HostPathDevice::ActiveIndex() const {
-  return (read_only_ || !index_override_.empty()) && REXCVAR_GET(vfs_index);  // port 542: a DLC package too
+  return !no_index_ && (read_only_ || !index_override_.empty()) && REXCVAR_GET(vfs_index);  // port 542: a DLC package too
 }
 
 namespace {

@@ -70,6 +70,9 @@ class HostPathDevice : public Device {
   // directory listed again, name/type/size) throws a stale index away, as for the game tree. An empty path = none.
   void UseIndexAt(const std::filesystem::path& path) { index_override_ = path; }
 
+  // svr2007-nx: no on-disk index (a mod's folder: the player changes it). Call before Initialize.
+  void UseNoIndex() { no_index_ = true; }
+
   const std::string& name() const override { return name_; }
   uint32_t attributes() const override { return 0; }
   uint32_t component_name_max_length() const override { return 255; }
@@ -94,6 +97,7 @@ class HostPathDevice : public Device {
   bool read_only_;
   bool allow_share_delete_;
   std::filesystem::path index_override_;  // port 542
+  bool no_index_ = false;
 };
 
 }  // namespace rex::filesystem

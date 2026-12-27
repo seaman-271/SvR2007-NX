@@ -25,6 +25,15 @@
 #include <thread>
 #include <vector>
 
+#if defined(_WIN32)
+#define SVR_POPEN(c) _popen(c, "wb")
+#define SVR_PCLOSE _pclose
+static constexpr const char* kComillas = "\"\"";
+#else
+#define SVR_POPEN(c) popen(c, "w")
+#define SVR_PCLOSE pclose
+static constexpr const char* kComillas = "\"";
+#endif
 REXCVAR_DEFINE_INT32(nfsmw_captura_cada_s, 0, "NFSMW",
                      "Guardar una captura PNG de la imagen del juego cada N segundos en capturas/ "
                      "junto al ejecutable (0 = nunca; solo para pruebas)")
@@ -257,7 +266,7 @@ void Video(Capturador capturar, int desde_s, int fotogramas) {
 std::thread g_hilo_grabacion;
 
 void Grabacion(Capturador capturar) {
-#if defined(_WIN32)
+#if defined(_WIN32) || (defined(__linux__) && !defined(__SWITCH__))
   const int desde_s = REXCVAR_GET(banjo_record_s);
   {
     std::unique_lock<std::mutex> cerrojo(g_mutex);
@@ -292,11 +301,11 @@ void Grabacion(Capturador capturar) {
           ancho = imagen.width;
           alto = imagen.height;
           // cmd.exe strips one outer pair of quotes from the whole line.
-          const std::string orden = "\"\"" + REXCVAR_GET(banjo_record_ffmpeg) +
+          const std::string orden = std::string(kComillas) + REXCVAR_GET(banjo_record_ffmpeg) +
               "\" -loglevel error -y -f rawvideo -pix_fmt rgb0 -s " + std::to_string(ancho) + "x" +
               std::to_string(alto) + " -r " + std::to_string(fps) +
-              " -i - -c:v h264_nvenc -preset p5 -rc vbr -cq 19 -b:v 0 -pix_fmt yuv420p \"" + salida + "\"\"";
-          tubo = _popen(orden.c_str(), "wb");
+              " -i - -c:v h264_nvenc -preset p5 -rc vbr -cq 19 -b:v 0 -pix_fmt yuv420p \"" + salida + kComillas;
+          tubo = SVR_POPEN(orden.c_str());
           if (!tubo) {
             REXLOG_WARN("[captura] could not start ffmpeg: {}", orden);
             return;
@@ -316,7 +325,7 @@ void Grabacion(Capturador capturar) {
     ++escritos;
   }
   if (tubo) {
-    _pclose(tubo);
+    SVR_PCLOSE(tubo);
     REXLOG_INFO("[captura] recording done: {} frames ({} repeated) -> {}", escritos, repetidos, salida);
   }
 #else

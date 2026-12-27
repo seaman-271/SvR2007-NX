@@ -17,4 +17,14 @@ namespace rex::filesystem {
 Device::Device(const std::string_view mount_path) : mount_path_(mount_path) {}
 Device::~Device() = default;
 
+namespace {
+GameDeviceWrapper g_game_device_wrapper = nullptr;
+OpenRedirect g_open_redirect = nullptr;
+}  // namespace
+
+void SetGameDeviceWrapper(GameDeviceWrapper wrapper) { g_game_device_wrapper = wrapper; }
+GameDeviceWrapper GetGameDeviceWrapper() { return g_game_device_wrapper; }
+void SetOpenRedirect(OpenRedirect redirect) { g_open_redirect = redirect; }
+OpenRedirect GetOpenRedirect() { return g_open_redirect; }
+
 }  // namespace rex::filesystem

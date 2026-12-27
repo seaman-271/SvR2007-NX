@@ -43,6 +43,8 @@ namespace blur::small_alloc {
 void Enable();  // blur-nx (2026-11-17, #220; renut-ultimate port 151): src/blur_small_alloc.cpp, after setup
 }
 #include "native/nfsmw_nativo_captura.h"
+#include "svr/mods.h"
+void SvrRemoveOldCache(const std::filesystem::path& user_data);  // svr/old_cache.cpp
 #if !REX_PLATFORM_SWITCH
 #include "profiler/nfsmw_perfil_pc.h"
 #endif
@@ -285,6 +287,8 @@ public:
         blur::small_alloc::Enable();
         // katamari-nx (2026-10-31): DLC packages in the "dlc" folder next to the NRO / exe installed before the game
         // starts (reNut upstream's installer, renut_engine/dlc_install.cpp, as banjo-nx does).
+        SvrRemoveOldCache(svr_player_data_);
+        svr::ModsInstallContent(runtime()->kernel_state(), runtime()->user_data_root());
         renut::dlc::InstallPackages(runtime());
         // One log line with every enhancement and whether it is active (src/cpu/banjo_enhancements.h).
         banjo::LogEnhancements();
@@ -399,6 +403,16 @@ public:
                 paths.update_data_root = update;
             }
         }
+        // The mods folder: found now, put in front of the game's files when those are mounted. A mod that brings its own
+        // save or DLC plays with saves of its own (renut-mods/<mod>), and the player's stay as they are.
+        svr_player_data_ = paths.user_data_root;
+        svr::ModsInit(rex::filesystem::GetExecutableFolder() / "mods", paths.config_path);
+        if (const auto mod_data = svr::ModsUserData(paths.user_data_root); !mod_data.empty()) {
+            std::error_code ec;
+            std::filesystem::create_directories(mod_data, ec);
+            if (!ec)
+                paths.user_data_root = mod_data;
+        }
         renut::dlc::SetUserDataRoot(paths.user_data_root);  // the folder the DLC installer checks for installed ones
     }
 
@@ -449,6 +463,7 @@ private:
     std::unique_ptr<FpsOverlayDialog> fps_dialog_;
     std::unique_ptr<ProfilerOverlayDialog> profiler_dialog_;
     std::unique_ptr<blur::GameMenuDialog> game_menu_;  // blur-nx (2026-11-18)
+    std::filesystem::path svr_player_data_;  // the player's own saves, before a mod's replace them
     std::thread census_reporter_;  // port 395 (Gears-NX): the census under the emulated GPU (OnPostSetup)
     std::thread apm_thread_;       // port 395 (Gears-NX): the handheld GPU profile (OnPreSetup)
     std::atomic<bool> census_stop_{false};

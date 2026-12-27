@@ -17,6 +17,8 @@ svr_skip_intros = false
 # true: everything is unlocked. The save is not changed; rewards earned meanwhile are not recorded.
 svr_unlock_all = false
 
+# Mods to leave out, by their folder's name in the mods folder, separated by |. Example: "Some Mod|Another Mod"
+svr_mods_off = ""
 # Language: 1 = English, 6 = Italian.
 user_language = 1
 

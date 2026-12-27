@@ -364,7 +364,7 @@ X_STATUS VirtualFileSystem::OpenFile(Entry* root_entry, const std::string_view p
       }
     }
   }
-
+  if (const auto redirect = GetOpenRedirect()) entry = redirect(entry, parent_entry, rex::string::utf8_find_name_from_guest_path(open_path));  // svr2007-nx: mods
   // Check if exists (if we need it to), or that it doesn't (if it shouldn't).
   switch (creation_disposition) {
     case FileDisposition::kOpen:

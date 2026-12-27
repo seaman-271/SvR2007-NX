@@ -49,4 +49,17 @@ class Device {
   std::string mount_path_;
 };
 
+// svr2007-nx (2026-12-27), from WWE-SVR2007-RECOMP's SDK patch (nefariousjosiah): mods in front of the game's files.
+// Wraps the game data device (game:, d:) before it is initialized and mounted. Unset keeps the device as it is.
+using GameDeviceWrapper = std::unique_ptr<Device> (*)(std::unique_ptr<Device> device);
+void SetGameDeviceWrapper(GameDeviceWrapper wrapper);
+GameDeviceWrapper GetGameDeviceWrapper();
+
+// Opens another entry in place of the one a file open found, or for a file that isn't there (`entry` null, `parent` its
+// folder, `name` the file's); returns `entry` to keep it. Files are opened through their folder's entry, so a device's
+// ResolvePath doesn't see them.
+using OpenRedirect = Entry* (*)(Entry* entry, Entry* parent, std::string_view name);
+void SetOpenRedirect(OpenRedirect redirect);
+OpenRedirect GetOpenRedirect();
+
 }  // namespace rex::filesystem

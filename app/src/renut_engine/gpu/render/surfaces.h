@@ -387,9 +387,6 @@ void DepthHandOverBeforeRetireLocked(HostSurface *surface);
 // before it moves to another layout than depth writes, and forgotten when it or the scene's depth target goes.
 void UiDepthPartialBeforeTransitionLocked(HostSurface *surface, plume::RenderTextureLayout layout);
 void UiDepthPartialBeforeRetireLocked(const HostSurface *surface);
-// svr2007-nx (svr_particle_half; render/draw.cpp): a target about to be read or to go: its half-size layers first.
-void LowParticlesBeforeTransitionLocked(HostSurface *surface);
-void LowParticlesBeforeRetireLocked(const HostSurface *surface);
 // ssasr-nx (2026-12-01, ssasr_cascade_layers): a target going (render/draw.cpp); a new image's generation.
 void CascadeLayersForgetSurfaceLocked(const HostSurface *surface);
 uint64_t NewImageGenerationLocked();

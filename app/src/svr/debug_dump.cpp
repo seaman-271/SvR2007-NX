@@ -14,7 +14,15 @@
 REXCVAR_DEFINE_STRING(svr_debug_dump, "", "Game", "Test aid: seconds at which the game's globals are written to files");
 REXCVAR_DEFINE_STRING(svr_debug_dump_dir, ".", "Game", "Test aid: where svr_debug_dump writes");
 
+REXCVAR_DEFINE_STRING(svr_debug_capture, "", "Game",
+                      "Test aid: a file; whenever it is there it is removed and a frame capture taken (s4ep2_frame_capture)");
+namespace renut::gpu {
+void S4CaptureRequest(int delay_ms, const char* why);  // render/draw.cpp
+}
+
 void SvrDebugDumpTick() {
+  static const std::string capture = REXCVAR_GET(svr_debug_capture);
+  if (!capture.empty() && std::remove(capture.c_str()) == 0) renut::gpu::S4CaptureRequest(0, "svr_debug_capture");
   static const auto start = std::chrono::steady_clock::now();
   static std::vector<int> times = [] {
     std::vector<int> t;

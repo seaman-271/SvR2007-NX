@@ -2,6 +2,7 @@
 #include "game_menu.h"
 
 namespace {
+// default_choice is the key's own default: a row set to it is taken out of the file, any other is written.
 void Rows(std::vector<blur::GameMenuDialog::Setting>& settings, int, const std::string&) {
   blur::GameMenuDialog::Setting blur_row;
   blur_row.label = "Background blur";
@@ -17,6 +18,7 @@ void Rows(std::vector<blur::GameMenuDialog::Setting>& settings, int, const std::
                    "Off: they slow down.";
   speed_row.always_in_file = false;
   speed_row.choices = {{"Off", "false", "false"}, {"On", "true", "true"}};
+  speed_row.default_choice = 1;
   settings.insert(settings.begin(), speed_row);
   blur::GameMenuDialog::Setting aniso_row;
   aniso_row.label = "Texture filtering";
@@ -26,14 +28,8 @@ void Rows(std::vector<blur::GameMenuDialog::Setting>& settings, int, const std::
   aniso_row.always_in_file = false;
   aniso_row.choices = {{"Game", "Game", "\"Game\""}, {"2x", "2x", "\"2x\""}, {"4x", "4x", "\"4x\""}, {"8x", "8x", "\"8x\""},
                        {"16x", "16x", "\"16x\""}};
+  aniso_row.default_choice = 2;
   settings.insert(settings.begin(), aniso_row);
-  blur::GameMenuDialog::Setting pyro_row;
-  pyro_row.label = "Pyro resolution";
-  pyro_row.key = "svr_particle_half";
-  pyro_row.help = "Half: large pyro and smoke effects are drawn softer, which keeps entrances fast. Full: always sharp, slower.";
-  pyro_row.always_in_file = false;
-  pyro_row.choices = {{"Full", "0", "0"}, {"Half", "1", "1"}};
-  settings.insert(settings.begin(), pyro_row);
 }
 const bool g_set = (blur::SetGameMenuRows(&Rows), true);
 }  // namespace

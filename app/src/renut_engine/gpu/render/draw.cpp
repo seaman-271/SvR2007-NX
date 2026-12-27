@@ -4424,229 +4424,6 @@ bool BindTargets(const Targets &t, bool depth_writes = true, u32 color_write_mas
   return true;
 }
 
-// svr2007-nx (2026-12-26): the pyro's and smoke's layers at half the resolution on each axis (svr_particle_half). Up to
-// 55 blended layers a frame of pixel shader 9DCFA6ECC5F54955 cover most of the picture at the end of the scene: the GPU's
-// 21 ms in Randy Orton's pyro. They test the depth and never write it, so they can go together into a small target over a
-// small copy of the depth: its colour adds up as the scene's would, its alpha is what is left of the scene behind them
-// (1, times 1 - a for each layer drawn over; an additive layer leaves it), and one pass then writes
-// scene * alpha + colour. Same shaders: only the blend's alpha half differs. The scene's own alpha is left as it was.
-REXCVAR_DEFINE_INT32(svr_particle_half, 1, "SvR2007",
-                     "Pyro and smoke drawn at half resolution: 0 never, 1 (the default) while a scene draws many layers of "
-                     "them, 2 always, 3 (a test) every second frame")
-    .range(0, 3);
-struct LowParticles {
-  static constexpr uint64_t kPixelShader = 0x9DCFA6ECC5F54955ull;
-  static constexpr u32 kDepthControl = 0x00300332u;  // tested, not written, no stencil
-  static constexpr u32 kManyDraws = 8;               // in the frame before: worth the two extra passes
-  static constexpr u32 kHoldFrames = 90;             // kept on after the last such frame
-  static constexpr u32 kPassesPerFrame = 2;          // other draws in between end a pass; the rest is drawn whole
-  std::unique_ptr<plume::RenderTexture> color, depth;
-  std::unique_ptr<plume::RenderTextureView> color_view;
-  uint32_t color_slot = kInvalidDescriptor;
-  std::unique_ptr<plume::RenderFramebuffer> framebuffer, depth_framebuffer;
-  plume::RenderTextureLayout color_layout = plume::RenderTextureLayout::UNKNOWN;
-  plume::RenderTextureLayout depth_layout = plume::RenderTextureLayout::UNKNOWN;
-  uint32_t width = 0, height = 0;
-  plume::RenderFormat color_format = plume::RenderFormat::UNKNOWN, depth_format = plume::RenderFormat::UNKNOWN;
-  std::unique_ptr<plume::RenderShader> vs, ps;
-  std::unique_ptr<plume::RenderPipeline> composite;
-  plume::RenderFormat composite_format = plume::RenderFormat::UNKNOWN;
-  bool failed = false;
-  HostSurface *target = nullptr;  // the scene's colour while a pass is open
-  HostSurface *scene_depth = nullptr;
-  uint64_t frame = 0, passes = 0, layers = 0;
-  u32 draws = 0, draws_before = 0, hold = 0, frame_passes = 0;
-};
-LowParticles g_low;
-
-bool LowParticleDraw(const ShaderRecord *ps, u32 blend, u32 depth_control, const Targets &t) {
-  if (!ps || ps->hash != LowParticles::kPixelShader) [[likely]]
-    return false;
-  return depth_control == LowParticles::kDepthControl && (blend == 0x01060106u || blend == 0x07060706u) &&
-         t.color_count == 1 && t.depth && t.colors[0]->texture && t.depth->texture && t.colors[0]->width >= 640 &&
-         t.colors[0]->samples == plume::RenderSampleCount::COUNT_1 &&
-         t.depth->samples == plume::RenderSampleCount::COUNT_1 && t.colors[0]->width == t.depth->width &&
-         t.colors[0]->height == t.depth->height && t.colors[0]->scale == t.depth->scale;
-}
-
-// Whether such a draw goes to the small target (one already open, or a new one may be opened).
-bool LowParticlesOnLocked() {
-  LowParticles &l = g_low;
-  const uint64_t frame = TextureFrameLocked();
-  if (l.frame != frame) {
-    l.draws_before = frame == l.frame + 1 ? l.draws : 0;
-    const uint64_t passed = frame - l.frame;
-    l.hold = l.draws_before >= LowParticles::kManyDraws ? LowParticles::kHoldFrames
-             : l.hold > passed                          ? u32(l.hold - passed)
-                                                        : 0;
-    l.frame = frame;
-    l.draws = l.frame_passes = 0;
-  }
-  const int32_t mode = REXCVAR_GET(svr_particle_half);
-  return !l.failed && (l.target || ((mode == 2 || (mode == 1 && l.hold) || (mode == 3 && frame % 2)) && l.frame_passes < LowParticles::kPassesPerFrame));
-}
-
-void LowParticlesForgetBoundLocked() {  // after a pass of our own: the draws bind theirs again
-  g_bound.framebuffer = nullptr;
-  g_bound.pipeline = nullptr;
-  g_bound.layout = false;
-  g_bound.viewport_set = false, ++g_bound.viewport_serial;
-}
-
-bool LowParticlesMakeLocked(uint32_t width, uint32_t height, plume::RenderFormat color, plume::RenderFormat depth) {
-  LowParticles &l = g_low;
-  VideoState &s = State();
-  if (!l.vs) {
-    l.vs = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(smaa_vs), "smaa_vs");
-    l.ps = CreateHostShader(s.device.get(), RENUT_HOST_SHADER(ui_upscale_ps), "ui_upscale_ps");
-    if (!l.vs || !l.ps)
-      return false;
-  }
-  if (!l.composite || l.composite_format != color) {
-    plume::RenderGraphicsPipelineDesc desc;
-    desc.pipelineLayout = s.utility_layout.get();
-    desc.vertexShader = l.vs.get();
-    desc.pixelShader = l.ps.get();
-    desc.primitiveTopology = plume::RenderPrimitiveTopology::TRIANGLE_LIST;
-    desc.cullMode = plume::RenderCullMode::NONE;
-    desc.renderTargetCount = 1;
-    desc.renderTargetFormat[0] = color;
-    plume::RenderBlendDesc blend = plume::RenderBlendDesc::Copy();
-    blend.blendEnabled = true;
-    blend.dstBlend = plume::RenderBlend::SRC_ALPHA;
-    blend.renderTargetWriteMask = 7;
-    desc.renderTargetBlend[0] = blend;
-    desc.depthTargetFormat = plume::RenderFormat::UNKNOWN;
-    l.composite = s.device->createGraphicsPipeline(desc);
-    if (!l.composite)
-      return false;
-    l.composite->setName("svr particles composite");
-    l.composite_format = color;
-  }
-  if (l.color && l.width == width && l.height == height && l.color_format == color && l.depth_format == depth)
-    return true;
-  if (l.color) {  // another size (the target was made again)
-    Video::DropFramebufferLocked(l.framebuffer);
-    Video::DropFramebufferLocked(l.depth_framebuffer);
-    Video::RetireLocked(std::move(l.color_view));
-    Video::RetireLocked(std::move(l.color));
-    Video::RetireLocked(std::move(l.depth));
-    l.color_slot = kInvalidDescriptor;  // (in-flight lists may still read the old one)
-  }
-  l.color = s.device->createTexture(plume::RenderTextureDesc::ColorTarget(width, height, color));
-  l.depth = s.device->createTexture(plume::RenderTextureDesc::DepthTarget(width, height, depth));
-  if (!l.color || !l.depth)
-    return false;
-  l.color->setName("svr particles");
-  l.depth->setName("svr particles depth");
-  l.color_view = l.color->createTextureView(plume::RenderTextureViewDesc::Texture2D(color));
-  if (l.color_slot == kInvalidDescriptor)
-    l.color_slot = Video::AllocateTextureSlotLocked();
-  if (!l.color_view || l.color_slot == kInvalidDescriptor)
-    return false;
-  Video::SetTextureSlotLocked(l.color_slot, l.color.get(), l.color_view.get());
-  const plume::RenderTexture *colors[1] = {l.color.get()};
-  l.framebuffer = s.device->createFramebuffer(plume::RenderFramebufferDesc(colors, 1, l.depth.get()));
-  l.depth_framebuffer = s.device->createFramebuffer(plume::RenderFramebufferDesc(nullptr, 0, l.depth.get()));
-  l.width = width, l.height = height, l.color_format = color, l.depth_format = depth;
-  l.color_layout = l.depth_layout = plume::RenderTextureLayout::UNKNOWN;
-  if (!l.framebuffer || !l.depth_framebuffer)
-    return false;
-  RGPU_INFO("[svr] pyro and smoke at {}x{} while there is much of it (svr_particle_half)", width, height);
-  return true;
-}
-
-void LowParticlesLayoutLocked(plume::RenderTexture *texture, plume::RenderTextureLayout &now,
-                              plume::RenderTextureLayout layout) {
-  if (now == layout)
-    return;
-  const plume::RenderTextureBarrier barrier(texture, layout);
-  State().command_list->barriers(plume::RenderBarrierStage::GRAPHICS, nullptr, 0, &barrier, 1);
-  now = layout;
-}
-
-// Opens the pass for a draw into 't': the scene's depth at half size, the small colour empty.
-bool LowParticlesBeginLocked(const Targets &t) {
-  LowParticles &l = g_low;
-  if (l.target)
-    return l.target == t.colors[0] && l.scene_depth == t.depth;
-  HostSurface *color = t.colors[0];
-  const uint32_t w = color->scale.Size(color->width), h = color->scale.Size(color->height);
-  const uint32_t lw = (w + 1) / 2, lh = (h + 1) / 2;
-  if (!LowParticlesMakeLocked(lw, lh, color->format, t.depth->format)) {
-    l.failed = true;
-    RGPU_WARN("[svr] the half-size particle target could not be made: drawn whole");
-    return false;
-  }
-  if (!BindTargets(t, false))  // (a resolve left in one of the targets, the colour's layout)
-    return false;
-  const uint32_t depth_slot = SurfaceSampleSlotLocked(t.depth);
-  if (depth_slot == kInvalidDescriptor)
-    return false;
-  static const uint32_t kLabel = gpu_profile::Label("SvR particles: depth");
-  gpu_profile::Mark(State(), kLabel);
-  TransitionSurfaceLocked(t.depth, plume::RenderTextureLayout::SHADER_READ);
-  LowParticlesLayoutLocked(l.color.get(), l.color_layout, plume::RenderTextureLayout::COLOR_WRITE);
-  LowParticlesLayoutLocked(l.depth.get(), l.depth_layout, plume::RenderTextureLayout::DEPTH_WRITE);
-  const bool copied = UiDepthCopyLocked(l.depth_framebuffer.get(), l.depth_format, depth_slot, lw, lh, w, h);
-  LowParticlesForgetBoundLocked();
-  if (!copied) {
-    l.failed = true;
-    return false;
-  }
-  State().command_list->setFramebuffer(l.framebuffer.get());
-  g_bound.framebuffer = l.framebuffer.get();
-  State().command_list->clearColor(0, plume::RenderColor(0.0f, 0.0f, 0.0f, 1.0f));
-  l.target = color;
-  l.scene_depth = t.depth;
-  ++l.frame_passes;
-  return true;
-}
-
-// Closes the pass: the layers over the scene. Before any other draw, clear, resolve or read of the scene's colour.
-[[gnu::noinline]] void LowParticlesEndSlowLocked() {
-  LowParticles &l = g_low;
-  HostSurface *target = l.target;
-  l.target = l.scene_depth = nullptr;
-  VideoState &s = State();
-  if (!target->texture || !Video::EnsureCommandListLocked())
-    return;
-  SyncBound(s);
-  HostSurface *const colors[] = {target};
-  plume::RenderFramebuffer *framebuffer = GetFramebufferLocked(colors, 1, nullptr);
-  if (!framebuffer)
-    return;
-  static const uint32_t kLabel = gpu_profile::Label("SvR particles: composite");
-  gpu_profile::Mark(s, kLabel);
-  TransitionSurfaceLocked(target, plume::RenderTextureLayout::COLOR_WRITE);
-  LowParticlesLayoutLocked(l.color.get(), l.color_layout, plume::RenderTextureLayout::SHADER_READ);
-  plume::RenderCommandList *cmd = s.command_list;
-  const uint32_t w = target->scale.Size(target->width), h = target->scale.Size(target->height);
-  UtilityPush push{};
-  push.scale[0] = 1.0f / float(l.width);
-  push.scale[1] = 1.0f / float(l.height);
-  push.translate[0] = float(l.width);
-  push.translate[1] = float(l.height);
-  push.texture_index = l.color_slot;
-  push.sampler_index = kLinearClampSamplerSlot;
-  cmd->setGraphicsPipelineLayout(s.utility_layout.get());
-  cmd->setGraphicsDescriptorSet(s.texture_set.get(), 0);
-  cmd->setGraphicsDescriptorSet(s.sampler_set.get(), 1);
-  cmd->setFramebuffer(framebuffer);
-  cmd->setViewports(plume::RenderViewport(0.0f, 0.0f, float(w), float(h)));
-  cmd->setScissors(plume::RenderRect(0, 0, int32_t(w), int32_t(h)));
-  cmd->setPipeline(l.composite.get());
-  cmd->setGraphicsPushConstants(0, &push, 0, sizeof(push));
-  cmd->drawInstanced(3, 1, 0, 0);
-  LowParticlesForgetBoundLocked();
-  if (std::has_single_bit(++l.passes))
-    RGPU_INFO("[svr] half-size particle passes so far: {}, {} layers", l.passes, l.layers);
-}
-[[gnu::always_inline]] inline void LowParticlesEndLocked() {
-  if (g_low.target) [[unlikely]]
-    LowParticlesEndSlowLocked();
-}
-
 // asura-nx (v1.0.0): one EDRAM view read through another of the 32bpp layouts, carried as the console holds the bits
 // (SyncColorView32bppLocked), at resolves and, below, before draws. Off (the default): halo3-nx's pair at resolves only,
 // as before. Read once.
@@ -20353,13 +20130,6 @@ int FastDrawLocked(const u8 *device_state, const DrawCall &call, const ReplayCon
   // that writes its depth or stencil (BindTargets then draws the resolve first).
   uint64_t steady_sub_t12 = steady_on ? SteadyTicks() : 0;  // renut_steady_census: bind targets
   const u32 fast_dc = f.kp_hot.depth_control;
-  // svr2007-nx (svr_particle_half): the full path draws the layers that go to the small target; any other draw ends it.
-  if (LowParticleDraw(ps, f.kp->blend_control[0], fast_dc, targets)) [[unlikely]] {
-    if (LowParticlesOnLocked())
-      return -1;
-    ++g_low.draws;
-  }
-  LowParticlesEndLocked();
   const bool fast_depth_writes = ((fast_dc & 2) && (fast_dc & 4)) ||
                                  DmcStencilWrites(fast_dc, f.kp_hot.stencil_ref_mask);  // dmc_devil-nx
   // Port 179 (from fnxf_xiii; banjo_renut_edram_carry, off): before the bind test, so every draw marks its targets this
@@ -25488,20 +25258,6 @@ bool DrawStateLockedInner(const u8 *device_state, const DrawCall &call, const Re
     if (!reused)
       reuse.key = key;
   }
-  // svr2007-nx (svr_particle_half): the layers that go to the small target, and the end of it before any other draw.
-  bool low_particle = false;
-  if (LowParticleDraw(ps, key.blend_control[0], key.depth_control, targets)) [[unlikely]] {
-    low_particle = LowParticlesOnLocked() && LowParticlesBeginLocked(targets);
-    ++g_low.draws;
-  }
-  if (low_particle) {
-    ++g_low.layers;
-    // The alpha half: source 0; destination kept (additive) or times 1 - a (drawn over).
-    key.blend_control[0] = (key.blend_control[0] & 0xFFFFu) | (key.blend_control[0] == 0x01060106u ? 0x01000000u : 0x07000000u);
-    reused = false;  // (the pipeline looked up with this key)
-  } else {
-    LowParticlesEndLocked();
-  }
   if (DiagCountsOn()) {  // banjo-nx (2026-10-20, from sa2-nx, banjo_renut_lean_diagnostics)
     // banjo-nx (package 28, a census): draws that write no colour, nothing at all, or part of a target's channels.
     const u32 used_mask = key.color_count ? key.color_mask & ((1u << (4 * key.color_count)) - 1u) : 0u;
@@ -25591,8 +25347,6 @@ bool DrawStateLockedInner(const u8 *device_state, const DrawCall &call, const Re
   }
   // banjo-nx (2026-10-23, render-thread round): the pipeline's lines setPipeline and the refresh read, fetched while
   // the targets are bound.
-  if (low_particle)
-    preuse.pipeline = nullptr;  // svr2007-nx: not for the next draw, whose key is the game's
   __builtin_prefetch(pipeline);
   __builtin_prefetch(reinterpret_cast<const char *>(pipeline) + 64);
   // S4ep2-XBLA-nx: the frame captures; the key made, the targets not yet bound (copies only: no list sent here).
@@ -25612,12 +25366,7 @@ bool DrawStateLockedInner(const u8 *device_state, const DrawCall &call, const Re
     InheritEdramBeforeDrawLocked(targets, key.color_mask, key.blend_control);
   if (pipeline && g_uip.active && targets.depth == g_uip.ui) [[unlikely]]  // ssasr-nx (2026-12-01, ssasr_ui_depth_partial)
     UiDepthBeforeDrawLocked(key.depth_control, viewport.viewport, viewport.scissor);
-  if (low_particle && pipeline) {  // svr2007-nx: the small target instead (opened above)
-    if (g_bound.framebuffer != g_low.framebuffer.get()) {
-      s.command_list->setFramebuffer(g_low.framebuffer.get());
-      g_bound.framebuffer = g_low.framebuffer.get();
-    }
-  } else if ((!pipeline || !BindTargets(targets, draw_depth_writes, key.color_mask)) &&  // dmc_devil-nx: the colour mask
+  if ((!pipeline || !BindTargets(targets, draw_depth_writes, key.color_mask)) &&  // dmc_devil-nx: the colour mask
       ++g_dropped_draws[kDropPipeline]) {
     g_uip.draw_ok = false;
     return false;
@@ -25643,20 +25392,8 @@ bool DrawStateLockedInner(const u8 *device_state, const DrawCall &call, const Re
   // key: off, such draws are rasterized as before the port.
   const bool export_only_draw = vs->export_only && banjo::renut_gpu::ExportOnlyDrawsOn() &&
                                 sasrt::gpu_round::On(sasrt::gpu_round::kExportDiscard);
-  if (low_particle) {  // svr2007-nx: the same place in the half-size target
-    const float fx = float(g_low.width) / float(targets.colors[0]->scale.Size(targets.colors[0]->width));
-    const float fy = float(g_low.height) / float(targets.colors[0]->scale.Size(targets.colors[0]->height));
-    plume::RenderViewport v = viewport.viewport;
-    v.x *= fx, v.width *= fx, v.y *= fy, v.height *= fy;
-    const plume::RenderRect &r = viewport.scissor;
-    SetViewport(cmd, v, plume::RenderRect(int32_t(float(r.left) * fx), int32_t(float(r.top) * fy),
-                                          std::min(int32_t(g_low.width), int32_t(std::ceil(float(r.right) * fx))),
-                                          std::min(int32_t(g_low.height), int32_t(std::ceil(float(r.bottom) * fy)))),
-                targets.color_count);
-  } else {
-    SetViewport(cmd, viewport.viewport, export_only_draw ? plume::RenderRect(0, 0, 0, 0) : viewport.scissor,
-                targets.color_count);
-  }
+  SetViewport(cmd, viewport.viewport, export_only_draw ? plume::RenderRect(0, 0, 0, 0) : viewport.scissor,
+              targets.color_count);
 #if defined(PLUME_DEKO3D)
   // sasrt-nx (2026-11-08, sasrt_gpu_export_raster_discard; the second GPU round): and the rasterizer off for it: its
   // vertex shader runs and exports as before, and its primitives are dropped before clipping and setup instead of at the
@@ -30362,7 +30099,6 @@ void ClearTargetsLocked(const u32 *target_words, const float *viewport, u32 flag
   auto &s = State();
   if (!Video::EnsureCommandListLocked())
     return;
-  LowParticlesEndLocked();  // svr2007-nx (svr_particle_half)
   SyncBound(s);
   if (!target_words)  // blur-nx (2026-11-13, #55): was a null device state
     return;
@@ -31136,16 +30872,6 @@ void UiDepthPartialBeforeRetireLocked(const HostSurface *surface) {
   UiDepthForgetLocked(surface);
 }
 
-// surfaces.cpp: the target leaves the colour layout (read, copied), or goes.
-void LowParticlesBeforeTransitionLocked(HostSurface *surface) {
-  if (surface == g_low.target)
-    LowParticlesEndSlowLocked();
-}
-void LowParticlesBeforeRetireLocked(const HostSurface *surface) {
-  if (surface == g_low.target || surface == g_low.scene_depth)
-    g_low.target = g_low.scene_depth = nullptr;
-}
-
 void DepthHandOverBeforeRetireLocked(HostSurface *surface) {
   if (surface && surface == g_pgr3_pending_surface)  // pgr3-nx (pgr3_post_handover): the target goes
     Pgr3PendingDropLocked();
@@ -31258,7 +30984,6 @@ void ResolveTargetsLocked(const u32 *targets, u32 flags, const ClearRect *source
                           u32 dest_texture_va, const d3d::TextureFetchConstant *dest_format,
                           i32 dest_x, i32 dest_y, u32 dest_level, u32 dest_slice,
                           const float clear_color[4], float clear_depth, u32 clear_stencil) {
-  LowParticlesEndLocked();  // svr2007-nx (svr_particle_half)
   // pgr3-nx (2026-12-03, pgr3_cube_half_rate): the cube's resolves; a face not drawn this update keeps its slice (the
   // copy is not made, the clear after it is).
   if (Pgr3CubeHalfOn() && targets && dest_level == 0 && dest_slice < 6) [[unlikely]] {

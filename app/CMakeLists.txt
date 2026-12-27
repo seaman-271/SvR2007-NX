@@ -582,9 +582,14 @@ set(RENUT_SOURCES
     src/cpu/blur_microbench.cpp
     src/svr/svr_game.cpp  # SvR 2007's own hooks
     src/svr/movie_close.cpp  # SvR 2007: a movie closes after its next-frame job
+    src/svr/camera_flash.cpp  # SvR 2007: the camera flashes leave the ring and the crowd alone
+    src/svr/glow_flicker.cpp  # SvR 2007: the lights' glow does not flicker
+    src/svr/camera_cut.cpp  # SvR 2007: no picture halfway between two shots
     src/svr/menu_context.cpp
     src/svr/switch_words.cpp  # the texts name the Switch
     src/svr/menu_rows.cpp
+    src/svr/mods.cpp  # the mods folder
+    src/svr/old_cache.cpp  # 1.0.0's 2 GB copy removed
     src/svr/pad_prompts.cpp
     src/svr/screen_edges.cpp  # the menus' strips at the screen's edges
     src/svr/frame_log.cpp

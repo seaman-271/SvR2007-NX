@@ -76,7 +76,7 @@ REXCVAR_DEFINE_INT32(masseffect_io_us_per_kb, 0, "Filesystem",
                      "Diagnostic (Mac): every NtReadFile sleeps this many microseconds per KiB read after the read, to "
                      "emulate the Switch SD card (~100 = 13 ms per 128 KiB); 0 = off.");
 // Port 897 (upstream rexglue-sdk 3dcc18b, NCAAFootball14Recomp, via ncaa14-nx, 2026-12-07).
-REXCVAR_DEFINE_BOOL(stfs_create_device_utility, true, "Kernel",
+REXCVAR_DEFINE_BOOL(stfs_create_device_utility, false, "Kernel",  // svr2007-nx: off: 2 GB copied to the card while playing
                     "StfsCreateDevice mounts the console's utility (cache) partition as \\Device\\cache<N>, a folder "
                     "cache/cache<N> in the user data root (scratch space, not a content package), so a title that "
                     "creates it and links cache: to it finds a device. false: the call only reports success, as before")

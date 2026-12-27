@@ -2986,7 +2986,7 @@ void FlushTextureFillsLocked() {
 // Port 618 (f3-nx v1.0.1, YottaImoto/F3NX 5c276b60, its textures.cpp; f3_resolve_lock_readback, off): the header
 // addresses of the textures a resolve has written, for the game thread's lock check without the renderer's lock
 // (d3d/hooks/resource.cpp: a lock of one reads its texels back first): resolved_va_table.h's lock-free table.
-REXCVAR_DEFINE_BOOL(f3_resolve_lock_readback, false, "Renut",
+REXCVAR_DEFINE_BOOL(f3_resolve_lock_readback, true, "Renut",  // svr2007-nx: on: a created superstar's photo
                     "A CPU lock of a texture a resolve has written reads the resolved image back into guest memory "
                     "first, where the game reads it (Fallout 3's save thumbnails; f3-nx). Off: an early form was seen "
                     "with objects floating after autosaves in Fallout 3, and the read waits for the GPU")
