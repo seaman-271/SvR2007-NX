@@ -10,6 +10,8 @@
 - Fixed blue flashes during entrances and celebrations.
 - Fixed Create a Superstar portraits saving black or corrupted.
 - Fixed the "Keep game speed" and "Texture filtering" menu settings going back to their defaults after a restart.
+- Fixed the top rows of the crowd flashing in the Elimination Chamber's opening cutscene.
+- With the Switch prompts on, the game's texts say PLUS and MINUS in place of START and SELECT/BACK.
 
 ## 1.0.0
 

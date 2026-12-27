@@ -178,7 +178,7 @@ void D3DDevice_DrawIndexedVertices_hook(u32 device, u32 primitive, u32 base_vert
   call.count = index_count;
   if (IsRecordingCommandBuffer(device))
     RecordDraw(device, call, 0, 0);
-  else
+  else if (!QueueCrowdPicture(device, call))  // svr2007-nx: a far spectator's picture, with its own material
     QueueDraw(device, call, 0, 0);
 }
 

@@ -4994,6 +4994,36 @@ const u8 *QueueImmediateDraw(u32 device_va, const DrawCall &call, const u8 *scra
   return scratch;
 }
 
+// The far spectators' pictures: 20 draws of a spectator a frame into 64x64 targets, which the quads above show. The game sets no
+// material for them: they had the one of the wrestler drawn last, 1.0 or 0.25 / 0.5, and where the camera changed the order of
+// the wrestlers (the Elimination Chamber's cutscene) every far spectator went dark and back. They have the near spectators'
+// here, 1.0, as they had in an entrance; the device's own values are put back after the draw.
+bool QueueCrowdPicture(u32 device_va, const DrawCall &call) {
+  constexpr uint64_t kPictureShader = 0x5DFF25145F671C4Aull;
+  constexpr u32 kMaterial = kDeltaVertexF + 189 * 16, kPictureSize = 64;  // c189 ambient, c190 diffuse
+  constexpr uint64_t kMaterialGroup = uint64_t(1) << (63 - 189 / 4);
+  auto *device = GuestPtr<d3d::Device>(device_va);
+  u8 *d = reinterpret_cast<u8 *>(device);
+  if (DeviceWord(d, d3d::kDeviceOffsetViewport + 8) != kPictureSize ||
+      DeviceWord(d, d3d::kDeviceOffsetViewport + 12) != kPictureSize)
+    return false;
+  const u32 vs = DeviceWord(d, d3d::kDeviceOffsetVertexShader);
+  RecordKind found;
+  if (!vs || !records::Lookup(vs, &found) || found != RecordKind::VertexShader ||
+      GuestPtr<const ShaderRecord>(vs)->hash != kPictureShader)
+    return false;
+  u8 own[32];
+  std::memcpy(own, d + kMaterial, sizeof own);
+  const u32 one = __builtin_bswap32(0x3F800000);
+  for (u32 i = 0; i < 8; ++i)
+    std::memcpy(d + kMaterial + i * 4, &one, 4);
+  device->m_Pending[0] = uint64_t(device->m_Pending[0]) | kMaterialGroup;
+  QueueDraw(device_va, call, 0, 0);
+  std::memcpy(d + kMaterial, own, sizeof own);
+  device->m_Pending[0] = uint64_t(device->m_Pending[0]) | kMaterialGroup;
+  return true;
+}
+
 bool CrowdQuadShader(u32 device_va) {
   static const bool on = REXCVAR_GET(svr_merge_quads);
   if (!on)

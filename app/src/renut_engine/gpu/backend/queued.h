@@ -45,6 +45,7 @@ bool ImmediateRunOpen(u32 device_va);
 bool CrowdQuadShader(u32 device_va);
 bool QueueCrowdQuad(u32 device_va, i32 base_vertex, u32 start_index, u8 *scratch, u32 scratch_size);
 bool QueueCrowdInstance(u32 device_va, u32 primitive, i32 base_vertex, u32 start_index, u32 count);
+bool QueueCrowdPicture(u32 device_va, const DrawCall &call);
 std::string ImmediateRunReport();  // since the last one
 
 // Queues the device's Begin*Vertices draw with its vertices as they are now,
