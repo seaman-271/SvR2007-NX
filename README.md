@@ -23,7 +23,7 @@ haven't seen.
 
 - 60 FPS in menus and matches, 30 FPS in entrances like the original. 60 FPS entrances are an option, see
   [Performance](#performance)
-- 720p in handheld and 1080p in the dock
+- 720p handheld, 1080p docked by default.
 - If the frame rate drops in a match or entrance, the port tries to keep the game at normal speed instead
   of slowing it down
 - Switch button prompts and a Pro Controller picture in the controls screen. Xbox prompts are still there
@@ -35,9 +35,6 @@ haven't seen.
 - Anisotropic filtering, MSAA and dynamic resolution options
 - Option to unlock everything without changing your save
 - Option to skip the intros
-- English and Italian
-- The storage device question is skipped, and achievements are removed
-- Text that said Xbox 360 or Xbox Live now says Nintendo Switch
 
 Online play doesn't work.
 
